@@ -1,19 +1,19 @@
 import type {
   CreateTodoRequestModel,
-  GetTodoResponseModel,
-  GetTodosResponseModel,
+  TodoResponseModel,
+  TodoModel,
 } from '../schemas/todos.schema.js';
 
 export interface ITodosRepository {
-  put(todo: GetTodoResponseModel): void;
+  put(todo: TodoResponseModel): void;
   post(todo: CreateTodoRequestModel): void;
   delete(id: string): void;
 }
 
 export class TodosRepository implements ITodosRepository {
-  todos: GetTodosResponseModel = [];
+  todos: TodoModel[] = [];
 
-  put = (todo: GetTodoResponseModel): void => {
+  put = (todo: TodoResponseModel): void => {
     const idx = this.findIndex(todo.id);
 
     if (idx > -1) {
@@ -24,7 +24,7 @@ export class TodosRepository implements ITodosRepository {
     }
   };
 
-  post = (todo: CreateTodoRequestModel): void => {
+  post = (todo: TodoModel): void => {
     this.todos.push({
       id: crypto.randomUUID(),
       completed: todo.completed,
@@ -41,7 +41,7 @@ export class TodosRepository implements ITodosRepository {
   };
 
   findById = (id: string) => {
-    return this.todos.find((t) => t.id === id) ?? null;
+    return this.todos.find((t) => t.id === id);
   };
 
   private findIndex = (id: string): number => {

@@ -1,22 +1,18 @@
 import { z } from 'zod';
 
-export const GetTodosParamsSchema = z.object({
-  id: z.string(),
-});
-
-export const CreateTodoRequestSchema = z.object({
-  title: z.string(),
-  completed: z.boolean(),
-});
-
-export const GetTodoResponseSchema = z.object({
+export const TodoSchema = z.object({
   id: z.string(),
   title: z.string(),
   completed: z.boolean(),
 });
 
-export const GetTodosResponseSchema = z.array(GetTodoResponseSchema);
+export const TodoParamsSchema = TodoSchema.pick({ id: true });
+export const CreateTodoRequestSchema = TodoSchema.omit({ id: true });
+export const UpdateTodoRequestSchema = TodoSchema.omit({ id: true });
 
-export type GetTodoResponseModel = z.infer<typeof GetTodoResponseSchema>;
-export type GetTodosResponseModel = z.infer<typeof GetTodosResponseSchema>;
+export const TodoResponseSchema = TodoSchema;
+export const TodosResponseSchema = z.array(TodoSchema);
+
+export type TodoResponseModel = z.infer<typeof TodoResponseSchema>;
 export type CreateTodoRequestModel = z.infer<typeof CreateTodoRequestSchema>;
+export type TodoModel = z.infer<typeof TodoSchema>;

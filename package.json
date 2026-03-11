@@ -10,7 +10,7 @@
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "start": "node index.js",
-    "dev2": "concurrently -k -p \"[{name}]\" -n \"Server\" -c \"cyan.bold\" \"tsx watch index.ts\""
+    "dev": "concurrently -k -p \"[{name}]\" -n \"Server\" -c \"cyan.bold\" \"tsx watch index.ts\""
   },
   "keywords": [],
   "author": "",
@@ -22,9 +22,12 @@
     "fastify-cli": "^7.4.1",
     "fastify-plugin": "^5.0.0",
     "fastify-type-provider-zod": "^6.1.0",
-    "zod": "^4.3.6"
+    "zod": "^4.3.6",
+    "zod-openapi": "^5.4.6"
   },
   "devDependencies": {
+    "@fastify/swagger": "^9.7.0",
+    "@fastify/swagger-ui": "^5.2.5",
     "@types/node": "^25.4.0",
     "@typescript-eslint/eslint-plugin": "^8.57.0",
     "@typescript-eslint/parser": "^8.57.0",
