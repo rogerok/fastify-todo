@@ -9,7 +9,7 @@ export const loadRoutes = async (
   options: Pick<FastifyPluginOptions, 'ignoreRoutesPattern'>,
 ) => {
   await fastify.register(autoLoad, {
-    dir: path.join(path.dirname(fileURLToPath(import.meta.url)), '../routes'),
+    dir: path.join(path.dirname(fileURLToPath(import.meta.url)), '../modules'),
     dirNameRoutePrefix: false,
     ignorePattern: options.ignoreRoutesPattern,
     options: {

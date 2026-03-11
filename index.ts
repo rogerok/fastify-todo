@@ -1,7 +1,27 @@
-import { type AppOptions, buildApp } from './app.js';
 import { loadRoutes } from './plugins/load-routes.js';
+import {
+  fastify,
+  type FastifyBaseLogger,
+  type FastifyInstance,
+  type RawReplyDefaultExpression,
+  type RawRequestDefaultExpression,
+  type RawServerDefault,
+} from 'fastify';
+import {
+  serializerCompiler,
+  validatorCompiler,
+  type ZodTypeProvider,
+} from 'fastify-type-provider-zod';
 
-const options: AppOptions = {
+export type ZodFastifyInstance = FastifyInstance<
+  RawServerDefault,
+  RawRequestDefaultExpression,
+  RawReplyDefaultExpression,
+  FastifyBaseLogger,
+  ZodTypeProvider
+>;
+
+const app = fastify({
   logger: {
     transport: {
       target: 'pino-pretty',
@@ -12,11 +32,12 @@ const options: AppOptions = {
       },
     },
   },
-};
+}).withTypeProvider<ZodTypeProvider>();
+
+app.setValidatorCompiler(validatorCompiler);
+app.setSerializerCompiler(serializerCompiler);
 
 const start = async () => {
-  const app = await buildApp(options);
-
   try {
     await loadRoutes(app, {
       ignoreRoutesPattern: '/\\.test\\.ts/',
